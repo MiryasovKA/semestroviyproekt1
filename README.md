@@ -1,1 +1,1 @@
-# semestroviyproekt1
+D:\tools\mingw64\bin\gcc.exe core\game.c core\api.c core\screen.c platform\terminal\main.c -Icore -ID:\tools\lua54\include -LD:\tools\lua54\lib -llua54 -lm -o trivia.exe && copy D:\tools\lua54\bin\lua54.dll . && trivia.exe
