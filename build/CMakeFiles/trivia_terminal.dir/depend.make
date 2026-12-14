@@ -1,0 +1,2 @@
+# Empty dependencies file for trivia_terminal.
+# This may be replaced when dependencies are built.

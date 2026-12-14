@@ -1,0 +1,4 @@
+D:/project/build-web/CMakeFiles/core.dir
+D:/project/build-web/CMakeFiles/trivia_web.dir
+D:/project/build-web/CMakeFiles/edit_cache.dir
+D:/project/build-web/CMakeFiles/rebuild_cache.dir

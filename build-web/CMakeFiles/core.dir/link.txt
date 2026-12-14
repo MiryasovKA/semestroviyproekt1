@@ -1,0 +1,2 @@
+D:\project\emsdk\upstream\emscripten\emar.exe qc libcore.a CMakeFiles/core.dir/core/game.c.o CMakeFiles/core.dir/core/api.c.o CMakeFiles/core.dir/core/screen.c.o
+D:\project\emsdk\upstream\emscripten\emranlib.exe libcore.a

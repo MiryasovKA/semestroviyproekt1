@@ -1,0 +1,4 @@
+/mnt/d/project/build-linux-32/CMakeFiles/core.dir
+/mnt/d/project/build-linux-32/CMakeFiles/trivia_terminal.dir
+/mnt/d/project/build-linux-32/CMakeFiles/edit_cache.dir
+/mnt/d/project/build-linux-32/CMakeFiles/rebuild_cache.dir

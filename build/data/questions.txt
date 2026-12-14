@@ -1,0 +1,20 @@
+Какой язык программирования создал Деннис Ритчи?|Python|C|Java|Pascal|Ruby|1
+Что означает аббревиатура IBM?|International Business Machines|Integrated Basic Machine|Interactive Binary Module|Intel Business Micro|Internet Business Machines|0
+Какая из этих ОС была разработана для Apple II?|MS-DOS|CP/M|Apple DOS|AmigaOS|Windows 1.0|2
+Кто считается создателем первого компьютера ENIAC?|Джон фон Нейман|Чарльз Бэббидж|Джон Мокли и Дж. Преспер Экерт|Алан Тьюринг|Конрад Цузе|2
+Что означает аббревиатура CPU?|Central Processing Unit|Computer Personal Unit|Central Program Utility|Core Processing Unit|Central Protocol Unit|0
+Какой год считается годом рождения языка C?|1969|1972|1978|1983|1989|1
+Кто разработал язык Pascal?|Бьёрн Страуструп|Никлаус Вирт|Деннис Ритчи|Джеймс Гослинг|Гвидо ван Россум|1
+Какая компания выпустила первый микропроцессор Intel 4004?|IBM|Intel|AMD|Motorola|Texas Instruments|1
+Что означает аббревиатура RAM?|Random Access Memory|Read Access Memory|Rapid Access Module|Runtime Allocated Memory|Random Access Module|0
+Какой язык был создан для системы UNIX?|C|BASIC|FORTRAN|COBOL|ALGOL|0
+Кто автор языка C++?|Бьёрн Страуструп|Деннис Ритчи|Брайан Керниган|Билл Гейтс|Кен Томпсон|0
+Что такое ASCII?|American Standard Code for Information Interchange|Advanced System Code for Information Interchange|American System Code for Integrated Information|Automated Standard Code for Input Interface|American Standard Communication Interface|0
+Какая компания разработала операционную систему MS-DOS?|IBM|Apple|Microsoft|Digital Research|AT&T|2
+Какой год считается годом выпуска первого персонального компьютера IBM PC?|1975|1981|1984|1990|1993|1
+Что такое HTML?|HyperText Markup Language|High Tech Modern Language|Hyper Transfer Markup Language|Home Tool Markup Language|HyperText Modern Language|0
+Кто разработал язык Java?|Microsoft|Sun Microsystems|IBM|Oracle|Apple|1
+Что означает аббревиатура GUI?|Graphical User Interface|General User Interface|Graphic Utility Interface|Guided User Interaction|Global User Interface|0
+Какой была первая коммерческая операционная система для микрокомпьютеров?|MS-DOS|CP/M|UNIX|XENIX|Apple DOS|1
+Кто считается создателем языка Python?|Гвидо ван Россум|Бьёрн Страуструп|Джеймс Гослинг|Ларри Уолл|Расмус Лердорф|0
+Что такое WWW?|World Wide Web|Wide Web World|World Web Wide|Web World Wide|World Wire Web|0

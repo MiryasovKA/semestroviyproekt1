@@ -1,0 +1,161 @@
+Какой язык программирования создал Деннис Ритчи?|Python|C|Java|Pascal|Ruby|1
+Что означает аббревиатура IBM?|International Business Machines|Integrated Basic Machine|Interactive Binary Module|Intel Business Micro|Internet Business Machines|0
+Какая из этих ОС была разработана для Apple II?|MS-DOS|CP/M|Apple DOS|AmigaOS|Windows 1.0|2
+Кто считается создателем первого компьютера ENIAC?|Джон фон Нейман|Чарльз Бэббидж|Джон Мокли и Дж. Преспер Экерт|Алан Тьюринг|Конрад Цузе|2
+Что означает аббревиатура CPU?|Central Processing Unit|Computer Personal Unit|Central Program Utility|Core Processing Unit|Central Protocol Unit|0
+Какой год считается годом рождения языка C?|1969|1972|1978|1983|1989|1
+Кто разработал язык Pascal?|Бьёрн Страуструп|Никлаус Вирт|Деннис Ритчи|Джеймс Гослинг|Гвидо ван Россум|1
+Какая компания выпустила первый микропроцессор Intel 4004?|IBM|Intel|AMD|Motorola|Texas Instruments|1
+Что означает аббревиатура RAM?|Random Access Memory|Read Access Memory|Rapid Access Module|Runtime Allocated Memory|Random Access Module|0
+Какой язык был создан для системы UNIX?|C|BASIC|FORTRAN|COBOL|ALGOL|0
+Кто автор языка C++?|Бьёрн Страуструп|Деннис Ритчи|Брайан Керниган|Билл Гейтс|Кен Томпсон|0
+Что такое ASCII?|American Standard Code for Information Interchange|Advanced System Code for Information Interchange|American System Code for Integrated Information|Automated Standard Code for Input Interface|American Standard Communication Interface|0
+Какая компания разработала операционную систему MS-DOS?|IBM|Apple|Microsoft|Digital Research|AT&T|2
+Какой год считается годом выпуска первого персонального компьютера IBM PC?|1975|1981|1984|1990|1993|1
+Что такое HTML?|HyperText Markup Language|High Tech Modern Language|Hyper Transfer Markup Language|Home Tool Markup Language|HyperText Modern Language|0
+Кто разработал язык Java?|Microsoft|Sun Microsystems|IBM|Oracle|Apple|1
+Что означает аббревиатура GUI?|Graphical User Interface|General User Interface|Graphic Utility Interface|Guided User Interaction|Global User Interface|0
+Какой была первая коммерческая операционная система для микрокомпьютеров?|MS-DOS|CP/M|UNIX|XENIX|Apple DOS|1
+Кто считается создателем языка Python?|Гвидо ван Россум|Бьёрн Страуструп|Джеймс Гослинг|Ларри Уолл|Расмус Лердорф|0
+Что такое WWW?|World Wide Web|Wide Web World|World Web Wide|Web World Wide|World Wire Web|0local function draw_header()
+    screen_print(2, 0, "Computer Trivia Quiz (1991) - TUI Edition")
+    screen_print(2, 1, "========================================")
+end
+
+local function draw_wrapped(x, y, text, max_bytes)
+    local line = ""
+    local cur_y = y
+    for word in text:gmatch("%S+") do
+        if #line + #word + 1 > max_bytes and #line > 0 then
+            screen_print(x, cur_y, line)
+            cur_y = cur_y + 1
+            line = word
+        else
+            if #line > 0 then line = line .. " " end
+            line = line .. word
+        end
+    end
+    if #line > 0 then screen_print(x, cur_y, line) end
+    return cur_y
+end
+
+local function draw_question(q_idx, player_idx)
+    screen_clear()
+    draw_header()
+    
+    screen_print(2, 3, string.format("Question for Player %d", player_idx + 1))
+    
+    -- Рамка 76x18
+    screen_box(2, 4, 76, 18)
+    
+    local q_text = get_question_text(q_idx)
+    local cur_y = draw_wrapped(4, 5, q_text, 70)
+    
+    for i = 0, 4 do
+        local letter = string.char(65 + i) -- A, B, C, D, E
+        local opt = get_option(q_idx, i)
+        screen_print(4, cur_y + 2 + i * 2, string.format("[%s] %s", letter, opt))
+    end
+    
+    screen_print(2, 23, "Press A, B, C, D or E to answer. ESC to exit.")
+    screen_render()
+end
+
+local function show_result(correct)
+    screen_box(2, 19, 40, 3)
+    if correct then
+        screen_print(4, 20, "CORRECT !!!!")
+    else
+        screen_print(4, 20, "SORRY THAT'S WRONG !!!!")
+    end
+    screen_render()
+    getch()
+end
+
+local function play_quiz()
+    local path = "data/questions.txt"
+    -- Если запущено в вебе, используем абсолютный путь
+    if platform_is_web then path = "/data/questions.txt" end
+
+    if not load_questions(path) then
+        if not load_questions("/data/questions.txt") then
+            screen_clear()
+            screen_print(2, 2, "Error loading questions!")
+            screen_render()
+            return
+        end
+    end
+
+    math.randomseed(os.time())
+
+    local qcount = get_question_count()
+    local players = get_player_count()
+    local total_rounds = 20
+
+    local used_questions = {}
+    local available = qcount
+
+    for r = 1, total_rounds do
+        for p = 0, players - 1 do
+            -- Поиск случайного неиспользованного вопроса
+            local q_idx = math.random(0, qcount - 1)
+            while used_questions[q_idx] do
+                q_idx = math.random(0, qcount - 1)
+            end
+            
+            used_questions[q_idx] = true
+            available = available - 1
+            
+            if available <= 0 then
+                used_questions = {}
+                available = qcount
+            end
+
+            draw_question(q_idx, p)
+            
+            local answer_idx = -1
+            while answer_idx == -1 do
+                local key = getch()
+                if key == 27 then return end -- ESC
+                if key >= 97 and key <= 101 then key = key - 32 end -- to upper
+                if key >= 65 and key <= 69 then -- A-E
+                    answer_idx = key - 65
+                end
+            end
+            
+            local correct = submit_answer(p, q_idx, answer_idx)
+            if correct then
+                play_sound(true)
+                show_result(true)
+            else
+                play_sound(false)
+                show_result(false)
+            end
+        end
+    end
+
+    -- Результаты
+    screen_clear()
+    draw_header()
+    screen_print(2, 4, "=== FINAL RESULTS ===")
+    local best_score = -1
+    local best_player = -1
+    for p = 0, players - 1 do
+        local s = get_score(p)
+        screen_print(4, 6 + p, string.format("Player %d: %d correct", p + 1, s))
+        if s > best_score then
+            best_score = s
+            best_player = p
+        end
+    end
+    if players > 1 then
+        screen_print(2, 12, string.format("WINNER: Player %d with %d correct answers!", best_player + 1, best_score))
+    end
+    screen_print(2, 20, "Press any key to exit...")
+    screen_render()
+    getch()
+end
+
+function main()
+    play_quiz()
+end

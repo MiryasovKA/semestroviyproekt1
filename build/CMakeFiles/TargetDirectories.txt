@@ -1,0 +1,4 @@
+D:/project/build/CMakeFiles/core.dir
+D:/project/build/CMakeFiles/trivia_terminal.dir
+D:/project/build/CMakeFiles/edit_cache.dir
+D:/project/build/CMakeFiles/rebuild_cache.dir

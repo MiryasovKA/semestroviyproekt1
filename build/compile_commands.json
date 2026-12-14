@@ -1,0 +1,26 @@
+[
+{
+  "directory": "D:/project/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe  @CMakeFiles\\core.dir\\includes_C.rsp -g -std=gnu11 -o CMakeFiles\\core.dir\\core\\game.c.obj -c D:\\project\\core\\game.c",
+  "file": "D:/project/core/game.c",
+  "output": "CMakeFiles/core.dir/core/game.c.obj"
+},
+{
+  "directory": "D:/project/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe  @CMakeFiles\\core.dir\\includes_C.rsp -g -std=gnu11 -o CMakeFiles\\core.dir\\core\\api.c.obj -c D:\\project\\core\\api.c",
+  "file": "D:/project/core/api.c",
+  "output": "CMakeFiles/core.dir/core/api.c.obj"
+},
+{
+  "directory": "D:/project/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe  @CMakeFiles\\core.dir\\includes_C.rsp -g -std=gnu11 -o CMakeFiles\\core.dir\\core\\screen.c.obj -c D:\\project\\core\\screen.c",
+  "file": "D:/project/core/screen.c",
+  "output": "CMakeFiles/core.dir/core/screen.c.obj"
+},
+{
+  "directory": "D:/project/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe  @CMakeFiles\\trivia_terminal.dir\\includes_C.rsp -g -std=gnu11 -o CMakeFiles\\trivia_terminal.dir\\platform\\terminal\\main.c.obj -c D:\\project\\platform\\terminal\\main.c",
+  "file": "D:/project/platform/terminal/main.c",
+  "output": "CMakeFiles/trivia_terminal.dir/platform/terminal/main.c.obj"
+}
+]

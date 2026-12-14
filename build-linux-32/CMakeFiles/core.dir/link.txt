@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcore.a CMakeFiles/core.dir/core/game.c.o CMakeFiles/core.dir/core/api.c.o CMakeFiles/core.dir/core/screen.c.o
+/usr/bin/ranlib libcore.a

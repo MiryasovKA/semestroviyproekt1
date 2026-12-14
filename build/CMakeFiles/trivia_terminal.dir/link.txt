@@ -1,0 +1,3 @@
+C:\msys64\ucrt64\bin\cmake.exe -E rm -f CMakeFiles\trivia_terminal.dir/objects.a
+C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\trivia_terminal.dir/objects.a @CMakeFiles\trivia_terminal.dir\objects1.rsp
+C:\msys64\ucrt64\bin\gcc.exe -g -Wl,--whole-archive CMakeFiles\trivia_terminal.dir/objects.a -Wl,--no-whole-archive -o trivia_terminal.exe -Wl,--out-implib,libtrivia_terminal.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\trivia_terminal.dir\linkLibs.rsp

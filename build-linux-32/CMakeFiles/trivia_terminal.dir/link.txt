@@ -1,0 +1,1 @@
+/usr/bin/cc -m32 -O3 -DNDEBUG -m32 CMakeFiles/trivia_terminal.dir/platform/terminal/main.c.o -o trivia_terminal  libcore.a -lm /usr/lib/i386-linux-gnu/liblua5.4.so /usr/lib/i386-linux-gnu/libm.so 

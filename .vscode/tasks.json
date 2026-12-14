@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "run-tests",
+            "type": "shell",
+            "command": "cd build && ctest --output-on-failure",
+            "dependsOn": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "build-web",
+            "type": "shell",
+            "command": "emcmake cmake -S . -B build-web && cmake --build build-web",
+            "problemMatcher": []
+        }
+    ]
+}

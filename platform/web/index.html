@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Computer Trivia Quiz (1991)</title>
+    <style>
+        body {
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        #terminal {
+            background-color: #00a000;
+            color: #000000;
+            padding: 20px;
+            border: 4px solid #005500;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        }
+        #output {
+            white-space: pre;
+            font-size: 16px;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div id="terminal">
+        <div id="output">Загрузка...</div>
+    </div>
+
+    <script>
+        window.lastKey = 0;
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') window.lastKey = 27;
+            else if (e.key.length === 1) window.lastKey = e.key.charCodeAt(0);
+            if (e.key === ' ') e.preventDefault();
+        });
+    </script>
+    <script src="trivia_web.js"></script>
+</body>
+</html>
